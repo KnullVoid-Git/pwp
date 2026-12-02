@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="32" height="32" fill="none">
+  <defs>
+    <clipPath id="envelope-inner">
+      <rect x="3.5" y="6.5" width="25" height="19" rx="2" />
+    </clipPath>
+  </defs>
+
+  <!-- Warm-ivory envelope body -->
+  <rect x="2.5" y="5.5" width="27" height="21" rx="3" fill="#FDFBF9" stroke="#2B2125" stroke-width="2" />
+
+  <!-- Inner envelope folds clipped cleanly inside the border -->
+  <g clip-path="url(#envelope-inner)">
+    <!-- Subtle lower fold fill -->
+    <path d="M3 26 L16 14.5 L29 26 Z" fill="#F2E7E4" />
+    <!-- Top V-flap -->
+    <path d="M3.5 7 L16 17 L28.5 7" fill="#FCEFF2" stroke="#7D323E" stroke-width="1.6" stroke-linejoin="round" />
+  </g>
+
+  <!-- Soft pink wax halo -->
+  <circle cx="16" cy="18" r="7.2" fill="#E8C7C8" opacity="0.78" />
+
+  <!-- Bold sculpted pink heart wax seal -->
+  <path
+    d="M16 24.2 C16 24.2 9.4 19.6 9.4 15.3 C9.4 13.1 11.1 11.6 13.1 11.6 C14.4 11.6 15.5 12.3 16 13.4 C16.5 12.3 17.6 11.6 18.9 11.6 C20.9 11.6 22.6 13.1 22.6 15.3 C22.6 19.6 16 24.2 16 24.2 Z"
+    fill="#D95F76"
+    stroke="#7D323E"
+    stroke-width="1.5"
+    stroke-linejoin="round"
+  />
+
+  <!-- Delicate upper-left specular shine arc -->
+  <path
+    d="M11.3 15.4 C11.3 13.9 12.2 13.1 13.3 13.1"
+    fill="none"
+    stroke="#FCEFF2"
+    stroke-width="1.1"
+    stroke-linecap="round"
+    opacity="0.85"
+  />
+</svg>

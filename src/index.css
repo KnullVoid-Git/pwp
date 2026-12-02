@@ -1,0 +1,117 @@
+@import "tailwindcss";
+
+@theme {
+  /* Boutique Letterpress & Wax Seal Keepsake Palette */
+  --color-canvas-cotton: #F9F4F1;
+  --color-raised-card: #FDFBF9;
+  --color-debossed-well: #F2E7E4;
+  --color-dusty-blush: #E8C7C8;
+  --color-soft-blush: #FCEFF2;
+
+  --color-shahee-rose: #B96B73;
+  --color-snowman-slate: #5B6B7C;
+  --color-wax-seal: #7D323E;
+
+  --color-espresso-plum: #2B2125;
+  --color-muted-meta: #76656A;
+  --color-hairline-rule: #DFCFCF;
+
+  /* Typography */
+  --font-serif: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+  --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-script: "La Belle Aurore", cursive;
+
+  /* Paper Elevations */
+  --shadow-letterpress: 0 2px 10px -2px rgba(43, 33, 37, 0.06), 0 1px 2px rgba(43, 33, 37, 0.04);
+  --shadow-keepsake-modal: 0 24px 56px -14px rgba(43, 33, 37, 0.18), 0 6px 18px -4px rgba(125, 50, 62, 0.08);
+  --shadow-wax-seal: 0 4px 10px -2px rgba(125, 50, 62, 0.32), inset 0 1px 2px rgba(255, 255, 255, 0.25);
+}
+
+:root {
+  color-scheme: light;
+  --canvas-cotton: #F9F4F1;
+  --raised-card: #FDFBF9;
+  --debossed-well: #F2E7E4;
+  --dusty-blush: #E8C7C8;
+  --soft-blush-tint: #FCEFF2;
+  --shahee-rose-ink: #B96B73;
+  --snowman-frost-slate: #5B6B7C;
+  --heirloom-burgundy: #7D323E;
+  --espresso-plum: #2B2125;
+  --muted-meta: #76656A;
+  --hairline-rule: #DFCFCF;
+}
+
+@layer base {
+  html,
+  body {
+    background-color: var(--color-canvas-cotton);
+    color: var(--color-espresso-plum);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+
+  ::selection {
+    background-color: var(--color-dusty-blush);
+    color: var(--color-espresso-plum);
+  }
+}
+
+/* Tactile Cotton-Grain Overlay (fractalNoise SVG, non-interactive) */
+.cotton-grain-overlay {
+  position: relative;
+}
+
+.cotton-grain-overlay::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 40;
+  opacity: 0.042;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180' viewBox='0 0 180 180'%3E%3Cfilter id='cotton-grain'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23cotton-grain)'/%3E%3C/svg%3E");
+  background-repeat: repeat;
+}
+
+/* Surface-scoped subtle cotton texture (for individual letter sheets) */
+.paper-grain {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140' viewBox='0 0 140 140'%3E%3Cfilter id='paper'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23paper)' opacity='0.035'/%3E%3C/svg%3E");
+}
+
+/* Letterpress Raised Card */
+.letterpress-card {
+  background-color: var(--color-raised-card);
+  border: 1px solid var(--color-hairline-rule);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.9),
+    inset 0 -1px 2px rgba(125, 50, 62, 0.05),
+    var(--shadow-letterpress);
+}
+
+/* Blind-Debossed / Locked Well */
+.letterpress-debossed {
+  background-color: var(--color-debossed-well);
+  border: 1px solid rgba(223, 207, 207, 0.85);
+  box-shadow:
+    inset 0 1px 3px rgba(43, 33, 37, 0.07),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.65);
+}
+
+/* Stationery Inner Hairline Frame */
+.stationery-inner-rule {
+  outline: 1px solid rgba(185, 107, 115, 0.24);
+  outline-offset: -6px;
+}
+
+/* Hairline Horizontal Divider */
+.hairline-divider {
+  height: 1px;
+  background-color: var(--color-hairline-rule);
+}
+
+/* Fountain-Pen Ink Blend for Overlapping Dual Marks */
+.ink-multiply {
+  mix-blend-mode: multiply;
+}
